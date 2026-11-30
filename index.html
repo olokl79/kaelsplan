@@ -211,7 +211,7 @@
       align-items: center;
       gap: 14px 24px;
     }
-    .lansering { margin: 0; color: var(--glod); }
+    .lansering { margin: 0; flex-basis: 100%; color: var(--glod); }
     .knapp {
       display: inline-flex;
       align-items: center;
@@ -229,6 +229,12 @@
       transition: background-color .2s ease, box-shadow .2s ease;
     }
     .knapp:hover { background: var(--glod); color: var(--hav); box-shadow: 0 0 36px rgb(255 217 160 / 0.45); }
+    .knapp--open {
+      background: transparent;
+      color: var(--glod);
+      box-shadow: inset 0 0 0 1px rgb(242 169 87 / 0.6);
+    }
+    .knapp--open:hover { background: rgb(242 169 87 / 0.12); color: var(--glod); box-shadow: inset 0 0 0 1px var(--rav); }
 
     /* ---------- Kollasjen ---------- */
     .kollasj {
@@ -401,6 +407,7 @@
       color: var(--glod);
     }
     .boka__fakta { color: var(--dis); font-size: 0.92rem; }
+    .boka__tekst .boka__les { margin-top: 28px; }
     .boka__tekst p:last-child { margin-bottom: 0; }
 
     /* ---------- Nyheitsbrev ---------- */
@@ -504,6 +511,12 @@
       .merke { font-size: 1.05rem; }
     }
 
+    @media (max-width: 380px) {
+      .meny { gap: 10px; font-size: 0.84rem; }
+      .meny .meny__knapp { padding: 5px 10px; }
+      .merke { font-size: 0.95rem; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .knapp, .bok__3d { transition: none; }
@@ -519,6 +532,7 @@
       <nav aria-label="Hovudmeny">
         <ul class="meny">
           <li><a href="#boka">Boka</a></li>
+          <li><a href="les.html">Les</a></li>
           <li><a href="#om">Om</a></li>
           <li><a class="meny__knapp" href="#nyheitsbrev">Nyheitsbrev</a></li>
         </ul>
@@ -545,7 +559,8 @@
       <p class="ingress__lede">Ein roman om skjebne og frie val. Om notid og det vi tek med oss frå tidlegare. Om arbeidsliv og framtidig mangel på det.</p>
       <div class="ingress__handling">
         <p class="lansering">Kjem til sals i 2027</p>
-        <a class="knapp" href="#nyheitsbrev">Følg utviklinga</a>
+        <a class="knapp" href="les.html">Les opningskapitlet</a>
+        <a class="knapp knapp--open" href="#nyheitsbrev">Følg utviklinga</a>
       </div>
     </section>
 
@@ -631,6 +646,7 @@
           <p>Frå ein stad utanfor denne røynda planlegg Kael eit nytt liv på jorda. Bak seg har han eit liv som fiskarbonde innanfor Stadhavet på 1800-talet, og ei skuld han framleis ber på. No vel Kael og sjelsvenane hans ei tid med store omveltingar. Men kva skjer med planen når dei står midt i livet og må velje sjølve?</p>
           <p class="boka__kjerne">Kaels plan er ein roman om arbeid og tilhøyrsle, om det vi tek med oss frå tidlegare liv, og om fridomen til å velje annleis.</p>
           <p class="boka__fakta">Innbunden. Boka kjem først på norsk, som papirbok og e-bok, i 2027.</p>
+          <p class="boka__les"><a class="knapp" href="les.html">Les opningskapitlet</a></p>
         </div>
       </div>
     </section>

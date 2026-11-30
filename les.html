@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="nn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opningskapitlet i Kaels plan</title>
+  <meta name="description" content="Les opningskapitlet i Kaels plan, ein roman om skjebne og frie val. Kjem til sals i 2027.">
+  <meta name="theme-color" content="#0d1d23">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="nn_NO">
+  <meta property="og:url" content="https://kaelsplan.no/les">
+  <meta property="og:title" content="Les opningskapitlet i Kaels plan">
+  <meta property="og:description" content="Jonsokkveld ved fjorden, og eit spørsmål ingen vil svare på.">
+  <meta property="og:image" content="https://kaelsplan.no/bilete/deling-omslag.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+
+  <style>
+    /* Lesesida: same verd som framsida, men stillare. Ein kort tittelbolk
+       med omslagsbiletet, så teksten sett som i ei bok: smal satsbreidd,
+       innrykk i staden for luft mellom avsnitta, og ein initial. */
+    :root {
+      --hav: #0d1d23;
+      --djup: #15292f;
+      --skum: #f1e3ca;
+      --dis: #a3b2b3;
+      --rav: #f2a957;
+      --glod: #ffd9a0;
+
+      --f-bok: "Libre Baskerville", "Baskerville", "Baskerville Old Face", Georgia, serif;
+
+      --side: min(1200px, 100% - 2 * clamp(16px, 4vw, 48px));
+      --luft: clamp(72px, 11vw, 150px);
+
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { background: var(--hav); scroll-padding-top: 80px; }
+
+    body {
+      margin: 0;
+      background: var(--hav);
+      color: var(--skum);
+      font-family: var(--f-bok);
+      font-size: clamp(1rem, 0.95rem + 0.2vw, 1.09rem);
+      line-height: 1.75;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--glod); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    a:hover { color: var(--rav); }
+    :focus-visible { outline: 2px solid var(--rav); outline-offset: 3px; border-radius: 2px; }
+
+    .hopp {
+      position: absolute; left: 16px; top: -60px; z-index: 100;
+      padding: 10px 16px; background: var(--rav); color: var(--hav); text-decoration: none;
+    }
+    .hopp:focus { top: 12px; }
+
+    .ramme { width: var(--side); margin-inline: auto; }
+
+    h1, h2 { font-family: var(--f-bok); font-weight: 400; line-height: 1.2; text-wrap: balance; margin: 0; }
+
+    /* ---------- Topplinje ---------- */
+    .topp {
+      position: sticky; top: 0; z-index: 50;
+      background: rgb(13 29 35 / 0.86);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgb(242 169 87 / 0.16);
+    }
+    .topp .ramme {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; min-height: 64px;
+    }
+    .merke { font-size: 1.2rem; color: var(--skum); text-decoration: none; }
+    .merke:hover { color: var(--glod); }
+    .meny {
+      display: flex; align-items: center; gap: clamp(14px, 3vw, 32px);
+      margin: 0; padding: 0; list-style: none; font-size: 0.95rem;
+    }
+    .meny a { color: var(--skum); text-decoration: none; }
+    .meny a:hover, .meny a[aria-current="page"] { color: var(--glod); }
+    .meny a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--rav); }
+    .meny .meny__knapp {
+      padding: 7px 16px; border: 1px solid rgb(242 169 87 / 0.6);
+      border-radius: 999px; color: var(--glod);
+    }
+    .meny .meny__knapp:hover { background: rgb(242 169 87 / 0.12); }
+    .framdrift {
+      position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+      background: var(--rav);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    /* ---------- Tittelbolk ---------- */
+    .kapittelhovud {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      min-height: clamp(240px, 38vh, 400px);
+      padding-block: 48px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .kapittelhovud img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: 60% 58%;
+      z-index: -2;
+    }
+    .kapittelhovud::after {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(to bottom, rgb(13 29 35 / 0.55) 0%, rgb(13 29 35 / 0.35) 45%, var(--hav) 100%);
+    }
+    .kapittelhovud__innhald { text-shadow: 0 2px 24px rgb(0 0 0 / 0.5); }
+    .kapittelhovud__bok {
+      margin: 0 0 0.9em;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: clamp(0.8rem, 0.7rem + 0.4vw, 1rem);
+    }
+    .kapittelhovud h1 { font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.4rem); }
+    .kapittelhovud__meta {
+      margin: 1em 0 0;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--glod);
+    }
+
+    /* ---------- Teksten ---------- */
+    .kapittel {
+      width: min(34em, 100% - 2 * clamp(20px, 5vw, 48px));
+      margin: clamp(40px, 6vw, 72px) auto 0;
+      font-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.14rem);
+      line-height: 1.9;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+      font-variant-numeric: oldstyle-nums;
+    }
+    .kapittel p { margin: 0; text-indent: 1.6em; }
+    .kapittel p:first-child { text-indent: 0; }
+    .kapittel p:first-child::first-letter {
+      float: left;
+      font-size: 3.55em;
+      line-height: 0.86;
+      padding: 0.07em 0.09em 0 0;
+      color: var(--rav);
+    }
+
+    .slutt {
+      width: 48px;
+      height: 1px;
+      margin: clamp(48px, 7vw, 80px) auto;
+      background: var(--rav);
+      border: 0;
+    }
+
+    .vidare {
+      width: min(34em, 100% - 2 * clamp(20px, 5vw, 48px));
+      margin: 0 auto var(--luft);
+      text-align: center;
+    }
+    .vidare h2 { font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.1rem); margin-bottom: 14px; }
+    .vidare p { margin: 0 auto; max-width: 36ch; }
+    .vidare__lenker {
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+      gap: 14px 24px; margin-top: 28px;
+    }
+    .knapp {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 10px 24px; border: 0; border-radius: 999px;
+      background: var(--rav); color: var(--hav);
+      font: 700 0.95rem/1.2 var(--f-bok); text-decoration: none;
+      box-shadow: 0 0 28px rgb(242 169 87 / 0.3);
+      transition: background-color .2s ease, box-shadow .2s ease;
+    }
+    .knapp:hover { background: var(--glod); color: var(--hav); box-shadow: 0 0 36px rgb(255 217 160 / 0.45); }
+
+    /* ---------- Botn ---------- */
+    .botn {
+      border-top: 1px solid rgb(242 169 87 / 0.14);
+      padding-block: 36px 44px; font-size: 0.88rem; color: var(--dis);
+    }
+    .botn .ramme { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
+    .botn p { margin: 0; }
+
+    @media (max-width: 420px) {
+      .meny { gap: 12px; font-size: 0.88rem; }
+      .meny .meny__knapp { padding: 6px 12px; }
+      .merke { font-size: 1.05rem; }
+    }
+    @media (max-width: 380px) {
+      .meny { gap: 10px; font-size: 0.84rem; }
+      .meny .meny__knapp { padding: 5px 10px; }
+      .merke { font-size: 0.95rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .knapp { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="hopp" href="#kapittel">Hopp til teksten</a>
+
+  <header class="topp">
+    <div class="ramme">
+      <a class="merke" href="index.html">Kaels plan</a>
+      <nav aria-label="Hovudmeny">
+        <ul class="meny">
+          <li><a href="index.html#boka">Boka</a></li>
+          <li><a href="les.html" aria-current="page">Les</a></li>
+          <li><a href="index.html#om">Om</a></li>
+          <li><a class="meny__knapp" href="index.html#nyheitsbrev">Nyheitsbrev</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="framdrift" id="framdrift" aria-hidden="true"></div>
+  </header>
+
+  <main id="innhald">
+    <header class="kapittelhovud">
+      <img src="bilete/vinterlys.jpg"
+           srcset="bilete/vinterlys-900.jpg 900w, bilete/vinterlys.jpg 1527w"
+           sizes="100vw" width="1527" height="1030" alt="">
+      <div class="kapittelhovud__innhald ramme">
+        <p class="kapittelhovud__bok">Kaels plan</p>
+        <h1>Opningskapitlet</h1>
+        <p class="kapittelhovud__meta">Om lag 6 minutt å lese</p>
+      </div>
+    </header>
+
+    <article class="kapittel" id="kapittel" aria-label="Opningskapitlet i Kaels plan">
+      <p>Grendehuset låg nede ved fjorden. Det var ein av dei få kveldane i året då folk frå gardane rundt samla seg utan at det handla om arbeid. Vindauga stod opne, og lyden av fele og støvlar mot golvplankane bar ut over sjøen. På neset brann jonsokelden.</p>
+      <p>Eirik hadde trekt seg ut og stod med ryggen mot veggen. Han hadde dansa nokre rundar, skrøna med dei andre gutane og vore varm nok til å opne skjorta i halsen, men no byrja sveitten å kjølne.</p>
+      <p>Gjennom vindauget høyrde han karane ved bordet nær døra. Dei hadde kome inn på havet, slik dei gjerne gjorde når dei hadde sete ei stund med ølet framfor seg. Han kjende mange av historiene. Somme vart betre for kvar gong dei vart fortalde; bølgjene voks, og det var stadig mindre om å gjere før båten hadde gått rundt. Då lo dei, av kvarandre og av seg sjølve, og Eirik kunne le med.</p>
+      <p>Anders sat med ansiktet raudt av varme og kornøl. Han lo framleis av noko sidemannen hadde sagt då han fekk auge på Eirik gjennom vindauget.</p>
+      <p>– Du er vel guten til Sigmund, du?</p>
+      <p>Eirik nikka. Anders gjorde ei rørsle med handa, og Eirik gjekk bort til døra og inn. Av mennene som hadde vore i båten då faren drukna, var Anders ein av dei han oftast hadde møtt. Men dei hadde aldri snakka om ulukka åleine. Mora hadde alltid vore der og teke ordet når Eirik spurde.</p>
+      <p>– Sterk kar, far din, sa Anders.</p>
+      <p>Eirik stansa ved enden av bordet. Det var dette dei brukte å seie. Mora hadde fortalt det så mange gongar at han nesten kunne høyre henne halde fram: Far din kjempa. Han gjorde alt han kunne for å kome heim.</p>
+      <p>– Men havet er nådelaust, veit du.</p>
+      <p>Anders tok ein slurk og tørka seg over munnen med handbaken. Mannen ved sida av han flytta på kruset sitt.</p>
+      <p>– Vi får snakke om noko anna no.</p>
+      <p>– Eg seier berre at det skal meir til enn å vere sterk.</p>
+      <p>– Gi deg, Anders.</p>
+      <p>Den gamle såg irritert bort på han før han vende seg mot Eirik igjen.</p>
+      <p>– Sanninga er vel at han berre gav opp til slutt.</p>
+      <p>Eirik venta på at nokon skulle seie imot. Han såg frå den eine til den andre, men mannen som hadde prøvd å stanse Anders, sat med munnen lukka. Lenger inne i rommet trampa dei takten til fela.</p>
+      <p>– Kva sa du?</p>
+      <p>Anders lente seg tilbake. Blikket hans flakka mot dei andre ved bordet, og då han svarte, var stemma lågare.</p>
+      <p>– Eg seier berre kva som skjedde. Eg var no med.</p>
+      <p>Ein av karane reiste seg og kom rundt bordet. Han la handa på overarmen til Eirik og bøygde seg litt mot han.</p>
+      <p>– Kom deg heim no, gut. Lat dette vere.</p>
+      <p>Eirik trekte armen til seg. Det var ikkje han som hadde sagt noko gale. Likevel skulle han gå, mens Anders kunne bli sitjande med kruset sitt og dei andre rundt seg. Han opna munnen, men kjende at dei ville høyre korleis det var med han om han prøvde å svare. Då snudde han seg og gjekk.</p>
+      <p>Ute måtte han forbi eit par som stod tett saman ved hushjørnet. Dei flytta seg for han, og han sette opp farten så snart han var komen ut på vegen. Bak han heldt festen fram.</p>
+      <p>Vegen heim følgde fjorden før han tok opp mellom gardane. Eirik gjekk så fort at han måtte opne skjorta meir, men han stansa ikkje. Han prøvde å hugse nøyaktig kva Anders hadde sagt, og kva dei andre hadde gjort mens han sa det. Ingen hadde kalla det løgn. Dei hadde berre vilja få han til å teie.</p>
+      <p>Han gav opp.</p>
+      <p>Kva skulle det tyde? At han kunne ha kome seg om bord, men lét vere? Eirik såg føre seg mennene bøygde over båtripa og faren i sjøen under dei. Mora hadde sagt at han ville heim, at han hadde kjempa så lenge det var krefter att i han. Eirik hadde aldri spurt korleis ho kunne vite det. No hugsa han kor fort ho kunne bli ferdig med å fortelje, kor lett ho fann noko dei måtte gjere når spørsmåla hans heldt fram.</p>
+      <p>Då han kom opp på tunet, skein det framleis lys frå stoveglaset. Oline sat ved bordet med ei av skjortene hans framfor seg. Ho såg opp idet han kom inn, og smilet hennar fekk han til å stanse i døropninga.</p>
+      <p>– Alt ferdig? Eg trudde du kom til å bli lenger.</p>
+      <p>Han svarte ikkje. Ho la frå seg nåla.</p>
+      <p>– Er du dårleg?</p>
+      <p>– Kvifor har du loge for meg?</p>
+      <p>Smilet forsvann. Ho venta, og Eirik kjende kor sint det gjorde han at han måtte seie det sjølv.</p>
+      <p>– Dei snakka om far. Dei sa han gav opp.</p>
+      <p>Oline drog hendene til seg frå skjorta.</p>
+      <p>– Kven sa det? Anders?</p>
+      <p>– Det spelar vel inga rolle kven som sa det!</p>
+      <p>Ho reiste seg langsamt. Han hadde tenkt at ho ville protestere med ein gong, kanskje bli sint på Anders og be Eirik halde seg unna han. Men ho stod berre på den andre sida av bordet og såg på han.</p>
+      <p>– Er det sant?</p>
+      <p>– Eirik, du må ikkje høyre på alt folk seier når dei har drukke.</p>
+      <p>– Så det er ikkje sant?</p>
+      <p>Ho såg ned. Eirik tok eit steg fram og slo handflata i bordet.</p>
+      <p>– Svar då!</p>
+      <p>Ho skvatt, og han kjende eit kort stikk av skam. Handa svei. Han lét henne bli liggjande mot bordplata mens han venta.</p>
+      <p>– Far din var ein god mann, sa ho lågt.</p>
+      <p>– Det var ikkje det eg spurde om.</p>
+      <p>Stemma heldt på å svikte han. Han svelgde og prøvde igjen.</p>
+      <p>– Gav han opp?</p>
+      <p>Oline tok tak i stolryggen. Ho opna munnen, men lukka han att og vart ståande slik til Eirik knapt orka å sjå på henne. Så løfta ho blikket.</p>
+      <p>– Eg veit ikkje.</p>
+      <p>Han venta på at det skulle kome noko meir, noko om korleis Anders hugsa feil, eller om kva dei andre mennene hadde fortalt henne etterpå. Ho måtte då ha spurt dei. Ho måtte ha vilja vite det sjølv.</p>
+      <p>– Men du har jo sagt …</p>
+      <p>Oline nikka, og fyrst då såg han tårene i auga hennar. Han visste ikkje kva han skulle gjere med dei. Heile vegen heim hadde han tenkt på kva han skulle spørje om, og no stod dei her og visste ikkje nokon av dei.</p>
+      <p>Ho sleppte stolryggen og kom rundt bordet. Eirik trekte seg unna før ho rakk fram.</p>
+      <p>– Eg vil vere åleine.</p>
+      <p>Han gjekk ut og drog døra hardare att enn han hadde meint. Oline følgde etter han ut i gangen, men då ho opna ytterdøra, var han alt på veg bort frå tunet. Ho vart ståande på trammen mens stega hans forsvann nedover vegen. Jonsokelden lyste framleis ute på neset.</p>
+    </article>
+
+    <hr class="slutt">
+
+    <section class="vidare" aria-labelledby="t-vidare">
+      <h2 id="t-vidare">Vil du lese vidare?</h2>
+      <p>Kaels plan kjem som papirbok og e-bok i 2027.</p>
+      <div class="vidare__lenker">
+        <a class="knapp" href="index.html#nyheitsbrev">Følg utviklinga</a>
+        <a href="index.html#boka">Les meir om boka</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="botn">
+    <div class="ramme">
+      <p>© 2026 Øyvind Løkling</p>
+      <p>Bilete laga med ChatGPT. Nettsida er laga saman med Claude.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* Lesestripa under topplinja viser kor langt i kapitlet du er komen. */
+    (function () {
+      const stripe = document.getElementById("framdrift");
+      const tekst = document.getElementById("kapittel");
+      if (!stripe || !tekst) return;
+      let ventar = false;
+      function oppdater() {
+        ventar = false;
+        const r = tekst.getBoundingClientRect();
+        const lengd = r.height - window.innerHeight * 0.6;
+        const lese = Math.min(1, Math.max(0, (window.innerHeight * 0.4 - r.top) / Math.max(1, lengd)));
+        stripe.style.transform = "scaleX(" + lese.toFixed(4) + ")";
+      }
+      function be() { if (!ventar) { ventar = true; requestAnimationFrame(oppdater); } }
+      window.addEventListener("scroll", be, { passive: true });
+      window.addEventListener("resize", be);
+      oppdater();
+    })();
+  </script>
+</body>
+</html>
