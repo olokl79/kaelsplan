@@ -24,8 +24,8 @@
 
   <style>
     /* Oppsett: sida opnar som bokomslaget (same bilete, same typografi),
-       så kjem kollasjen med dei tre forteljingane, boka sjølv i 3D med
-       baksideteksten, Instagram og Om. Fargane er henta frå omslaget:
+       så boka sjølv i 3D med baksideteksten, ein kollasj med dei tre
+       bileta, Instagram og Om. Fargane er henta frå omslaget:
        skifergrå stormhimmel, kremkvit skrift og ravgult sollys. */
     :root {
       --hav: #0d1d23;      /* bakgrunn, mørkaste delen av himmelen */
@@ -236,10 +236,12 @@
     }
     .knapp--open:hover { background: rgb(242 169 87 / 0.12); color: var(--glod); box-shadow: inset 0 0 0 1px var(--rav); }
 
-    /* ---------- Kollasjen ---------- */
+    /* ---------- Kollasjen ----------
+       Tre bilete som overlappar kvarandre, berre med namn som bildetekst.
+       Overlappen er i prosent av breidda, så han skalerer med skjermen. */
     .kollasj {
       position: relative;
-      padding-bottom: var(--luft);
+      padding-block: var(--luft);
     }
     .kollasj__trad {
       position: absolute;
@@ -251,20 +253,10 @@
       overflow: visible;
       mix-blend-mode: screen;
     }
-    .strand {
-      display: grid;
-      grid-template-columns: 64fr 36fr;
-      column-gap: clamp(28px, 4vw, 64px);
-      align-items: start;
-    }
-    .strand--b { grid-template-columns: 36fr 64fr; }
-    .strand--c { grid-template-columns: 62fr 38fr; }
-
-    .strand__bilete {
+    .kollasj__bilete {
       position: relative;
       margin: 0;
-      grid-row: 1;
-      grid-column: 1;
+      width: 62%;
       border-radius: 3px;
       overflow: hidden;
       box-shadow:
@@ -272,42 +264,29 @@
         0 30px 70px -20px rgb(0 0 0 / 0.75),
         0 0 60px -10px rgb(242 169 87 / 0.18);
     }
-    .strand__bilete img {
+    .kollasj__bilete img {
       width: 100%;
       aspect-ratio: 16 / 9;
       object-fit: cover;
     }
-    .strand__tekst {
-      grid-row: 1;
-      grid-column: 2;
-      padding-top: 0;
-      /* held det nedste feltet tomt, så neste bilete kan leggje seg inn over */
-      padding-bottom: calc(var(--overlapp) + 32px);
-    }
-    .strand--b .strand__bilete { grid-column: 2; z-index: 2; }
-    .strand--b .strand__tekst  { grid-column: 1; align-self: end; }
-    .strand--c .strand__bilete { z-index: 3; margin-left: clamp(0px, 4vw, 56px); }
-
-    .strand + .strand .strand__bilete { margin-top: calc(var(--overlapp) * -1); }
-
-    .namn {
-      margin: 0 0 12px;
+    .kollasj__bilete--b { width: 56%; margin-left: auto; margin-top: -12%; z-index: 2; }
+    .kollasj__bilete--c { width: 58%; margin-left: 12%; margin-top: -10%; z-index: 3; }
+    .kollasj__bilete figcaption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 48px 20px 14px;
+      background: linear-gradient(to top, rgb(8 18 22 / 0.8), rgb(8 18 22 / 0));
       font-style: italic;
-      color: var(--rav);
       font-size: 0.95rem;
+      color: var(--skum);
+      text-shadow: 0 1px 8px rgb(0 0 0 / 0.6);
     }
-    .strand h2 {
-      font-size: clamp(1.45rem, 1.05rem + 1.3vw, 2.05rem);
-      margin-bottom: 16px;
-      max-width: 18ch;
-    }
-    .strand p:not(.namn) {
-      margin: 0;
-      max-width: 40ch;
-    }
+    .kollasj__bilete--b figcaption { text-align: right; }
 
     .bru {
-      margin: var(--luft) 0 0;
+      margin: clamp(48px, 7vw, 96px) 0 0;
       text-align: center;
       font-size: clamp(1.5rem, 0.9rem + 2.6vw, 3.1rem);
       line-height: 1.25;
@@ -411,7 +390,7 @@
     .boka__tekst p:last-child { margin-bottom: 0; }
 
     /* ---------- Følg på Instagram ---------- */
-    .folg { padding-block: var(--luft); }
+    .folg { padding-block: var(--luft); border-top: 1px solid rgb(242 169 87 / 0.18); }
     .folg .ramme {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -476,20 +455,17 @@
       .omslag { height: clamp(480px, 74vh, 680px); }
       .omslag__bilete { object-position: 70% 62%; }
       .ingress { grid-template-columns: minmax(0, 1fr); }
-      .strand, .strand--b, .strand--c { grid-template-columns: minmax(0, 1fr); }
-      .strand__bilete, .strand--b .strand__bilete, .strand--c .strand__bilete {
-        grid-column: 1; grid-row: 1; margin-left: 0;
+      .kollasj__bilete { width: 88%; }
+      .kollasj__bilete--b { width: 84%; margin-top: -10%; }
+      .kollasj__bilete--c { width: 86%; margin-left: 6%; margin-top: -8%; }
+      /* på smal skjerm dekkjer neste bilete botnen, så namnet står øvst */
+      .kollasj__bilete figcaption {
+        top: 0;
+        bottom: auto;
+        padding: 10px 14px 32px;
+        font-size: 0.85rem;
+        background: linear-gradient(to bottom, rgb(8 18 22 / 0.8), rgb(8 18 22 / 0));
       }
-      .strand__tekst, .strand--b .strand__tekst {
-        grid-column: 1; grid-row: 2;
-        padding-top: 24px;
-        padding-bottom: 72px;
-      }
-      .strand + .strand .strand__bilete { margin-top: 0; }
-      .strand--b .strand__bilete { margin-left: 8%; }
-      .strand--c .strand__bilete { margin-right: 8%; }
-      .strand h2 { max-width: 22ch; }
-      .bru { margin-top: 24px; }
       .boka .ramme, .folg .ramme, .om__par { grid-template-columns: minmax(0, 1fr); }
       .bok { padding-block: 8px 48px; }
       .bok__3d { transform: rotateY(22deg) rotateX(3deg); }
@@ -554,73 +530,6 @@
       </div>
     </section>
 
-    <section class="kollasj ramme" id="forteljingane" aria-label="Tre glimt frå boka">
-      <svg class="kollasj__trad" id="kollasjtrad" aria-hidden="true">
-        <defs>
-          <linearGradient id="gull" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#f2a957" stop-opacity="0"/>
-            <stop offset="0.15" stop-color="#f2a957" stop-opacity="0.9"/>
-            <stop offset="0.55" stop-color="#ffd9a0" stop-opacity="1"/>
-            <stop offset="0.9" stop-color="#f2a957" stop-opacity="0.8"/>
-            <stop offset="1" stop-color="#f2a957" stop-opacity="0"/>
-          </linearGradient>
-          <filter id="glod" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="4"/>
-          </filter>
-        </defs>
-        <path class="trad-glod" fill="none" stroke="url(#gull)" stroke-width="5" opacity="0.5" filter="url(#glod)"/>
-        <path class="trad-line" fill="none" stroke="url(#gull)" stroke-width="1.4" stroke-linecap="round"/>
-        <path class="trad-line2" fill="none" stroke="url(#gull)" stroke-width="0.8" opacity="0.6" stroke-linecap="round"/>
-      </svg>
-
-      <article class="strand strand--a" aria-labelledby="t-kael">
-        <figure class="strand__bilete">
-          <img src="bilete/kael-og-aera.jpg"
-               srcset="bilete/kael-og-aera-900.jpg 900w, bilete/kael-og-aera.jpg 1600w"
-               sizes="(min-width: 821px) 62vw, 100vw"
-               width="1600" height="900" loading="lazy"
-               alt="Kael og Aera, kledde i lysande slør, ser utover eit stormande hav der ein mann strekkjer handa opp av bølgjene.">
-        </figure>
-        <div class="strand__tekst">
-          <p class="namn">Kael og Aera</p>
-          <h2 id="t-kael">Nokon ser deg, også når havet tek deg.</h2>
-          <p>Frå ein stad bortanfor stormen ser Kael og Aera ein mann kjempe mot bølgjene. Dei kjenner Sigmund betre enn han nokon gong har kjent seg sjølv. Det dei veit om han, har han berre så vidt kunna ane.</p>
-        </div>
-      </article>
-
-      <article class="strand strand--b" aria-labelledby="t-tunet">
-        <figure class="strand__bilete">
-          <img src="bilete/tunet-raud.jpg"
-               srcset="bilete/tunet-raud-900.jpg 900w, bilete/tunet-raud.jpg 1536w"
-               sizes="(min-width: 821px) 64vw, 100vw"
-               width="1536" height="864" loading="lazy"
-               alt="Olav og Mari står på kvar si side av tunet ved fjorden. Mellom dei held dei to jentene kvarandre i handa, og gylne trådar går gjennom biletet.">
-        </figure>
-        <div class="strand__tekst">
-          <p class="namn">Olav og Mari</p>
-          <h2 id="t-tunet">Det som bind og det som raknar.</h2>
-          <p>Olav og Mari har to døtrer saman og bur på ein gard ved fjorden. Finst det ein større plan for liva deira – også når ting raknar?</p>
-        </div>
-      </article>
-
-      <article class="strand strand--c" aria-labelledby="t-synnove">
-        <figure class="strand__bilete">
-          <img src="bilete/allmotet.jpg"
-               srcset="bilete/allmotet-900.jpg 900w, bilete/allmotet.jpg 1600w"
-               sizes="(min-width: 821px) 58vw, 100vw"
-               width="1600" height="900" loading="lazy"
-               alt="Synnøve sit på eit allmøte med handa mot munnen. Framme viser ein skjerm ein graf som peikar nedover.">
-        </figure>
-        <div class="strand__tekst">
-          <p class="namn">Synnøve og Iver</p>
-          <h2 id="t-synnove">Kva blir att av oss når maskinene kan gjere jobben?</h2>
-          <p>Grafen på skjermen peikar nedover. Orda frå podiet er mjuke: omstilling, effektivisering, ny teknologi. Synnøve veit kva dei betyr lenge før nokon seier det høgt. Ho bekymrar seg også for sonen Iver, men han deler ikkje bekymringa.</p>
-        </div>
-      </article>
-
-      <p class="bru">Mange liv. Usynlege trådar. Éin plan.</p>
-    </section>
-
     <section class="boka" id="boka" aria-labelledby="t-boka">
       <div class="ramme">
         <figure class="bok" role="img" aria-label="Kaels plan som innbunden bok: omslaget viser baugen på ein trebåt i storm, med namnet Øyvind Løkling og tittelen.">
@@ -639,6 +548,53 @@
           <p class="boka__les"><a class="knapp" href="les.html">Les opningskapitlet</a></p>
         </div>
       </div>
+    </section>
+
+    <section class="kollasj ramme" id="forteljingane" aria-label="Bilete frå forteljinga">
+      <svg class="kollasj__trad" id="kollasjtrad" aria-hidden="true">
+        <defs>
+          <linearGradient id="gull" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f2a957" stop-opacity="0"/>
+            <stop offset="0.15" stop-color="#f2a957" stop-opacity="0.9"/>
+            <stop offset="0.55" stop-color="#ffd9a0" stop-opacity="1"/>
+            <stop offset="0.9" stop-color="#f2a957" stop-opacity="0.8"/>
+            <stop offset="1" stop-color="#f2a957" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="glod" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="4"/>
+          </filter>
+        </defs>
+        <path class="trad-glod" fill="none" stroke="url(#gull)" stroke-width="5" opacity="0.5" filter="url(#glod)"/>
+        <path class="trad-line" fill="none" stroke="url(#gull)" stroke-width="1.4" stroke-linecap="round"/>
+        <path class="trad-line2" fill="none" stroke="url(#gull)" stroke-width="0.8" opacity="0.6" stroke-linecap="round"/>
+      </svg>
+
+      <figure class="kollasj__bilete kollasj__bilete--a">
+        <img src="bilete/kael-og-aera.jpg"
+             srcset="bilete/kael-og-aera-900.jpg 900w, bilete/kael-og-aera.jpg 1600w"
+             sizes="(min-width: 821px) 62vw, 90vw"
+             width="1600" height="900" loading="lazy"
+             alt="Kael og Aera, kledde i lysande slør, ser utover eit stormande hav der ein mann strekkjer handa opp av bølgjene.">
+        <figcaption>Kael og Aera</figcaption>
+      </figure>
+      <figure class="kollasj__bilete kollasj__bilete--b">
+        <img src="bilete/tunet-raud.jpg"
+             srcset="bilete/tunet-raud-900.jpg 900w, bilete/tunet-raud.jpg 1536w"
+             sizes="(min-width: 821px) 56vw, 90vw"
+             width="1536" height="864" loading="lazy"
+             alt="Olav og Mari står på kvar si side av tunet ved fjorden. Mellom dei held dei to jentene kvarandre i handa, og gylne trådar går gjennom biletet.">
+        <figcaption>Olav og Mari</figcaption>
+      </figure>
+      <figure class="kollasj__bilete kollasj__bilete--c">
+        <img src="bilete/allmotet.jpg"
+             srcset="bilete/allmotet-900.jpg 900w, bilete/allmotet.jpg 1600w"
+             sizes="(min-width: 821px) 58vw, 90vw"
+             width="1600" height="900" loading="lazy"
+             alt="Synnøve sit på eit allmøte med handa mot munnen. Framme viser ein skjerm ein graf som peikar nedover.">
+        <figcaption>Synnøve og Iver</figcaption>
+      </figure>
+
+      <p class="bru">Mange liv. Usynlege trådar. Éin plan.</p>
     </section>
 
     <section class="folg" id="folg" aria-labelledby="t-folg">
@@ -694,7 +650,7 @@
       const svg = document.getElementById("kollasjtrad");
       const kollasj = document.getElementById("forteljingane");
       if (!svg || !kollasj) return;
-      const bilete = kollasj.querySelectorAll(".strand__bilete");
+      const bilete = kollasj.querySelectorAll(".kollasj__bilete");
 
       function kurve(pkt, spenning) {
         // Catmull-Rom til kubiske Bézier-kurver
@@ -717,13 +673,11 @@
         });
         const [a, bb, c] = r;
         const pkt = [
-          [-40, a.t + a.h * 0.18],
-          [a.l + a.w * 0.55, a.t + a.h * 0.62],
-          [bb.l + bb.w * 0.12, bb.t + bb.h * 0.30],
-          [bb.l + bb.w * 0.70, bb.t + bb.h * 0.78],
-          [c.l + c.w * 0.55, c.t + c.h * 0.45],
-          [c.l + c.w * 0.30, c.t + c.h + 50],
-          [-40, c.t + c.h + 20]
+          [-40, a.t + a.h * 0.25],
+          [a.l + a.w * 0.48, a.t + a.h * 0.55],
+          [bb.l + bb.w * 0.42, bb.t + bb.h * 0.42],
+          [c.l + c.w * 0.62, c.t + c.h * 0.40],
+          [k.width + 40, c.t + c.h * 0.78]
         ];
         const pkt2 = pkt.map(function (p, i) { return [p[0], p[1] + (i % 2 ? -22 : 18)]; });
         svg.setAttribute("viewBox", "0 0 " + k.width + " " + k.height);
