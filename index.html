@@ -25,7 +25,7 @@
   <style>
     /* Oppsett: sida opnar som bokomslaget (same bilete, same typografi),
        så kjem kollasjen med dei tre forteljingane, boka sjølv i 3D med
-       baksideteksten, nyheitsbrev og Om. Fargane er henta frå omslaget:
+       baksideteksten, Instagram og Om. Fargane er henta frå omslaget:
        skifergrå stormhimmel, kremkvit skrift og ravgult sollys. */
     :root {
       --hav: #0d1d23;      /* bakgrunn, mørkaste delen av himmelen */
@@ -410,37 +410,27 @@
     .boka__tekst .boka__les { margin-top: 28px; }
     .boka__tekst p:last-child { margin-bottom: 0; }
 
-    /* ---------- Nyheitsbrev ---------- */
-    .brev {
-      padding-block: var(--luft);
-    }
-    .brev .ramme {
+    /* ---------- Følg på Instagram ---------- */
+    .folg { padding-block: var(--luft); }
+    .folg .ramme {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: clamp(32px, 6vw, 96px);
       align-items: end;
     }
-    .brev h2 { font-size: clamp(1.9rem, 1.3rem + 2vw, 2.8rem); margin-bottom: 18px; }
-    .brev p { margin: 0; max-width: 46ch; }
-    .skjema { display: grid; gap: 10px; }
-    .skjema label { font-size: 0.92rem; color: var(--dis); }
-    .skjema__rad { display: flex; gap: 12px; flex-wrap: wrap; }
-    .skjema input {
-      flex: 1 1 240px;
-      min-height: 52px;
-      padding: 12px 18px;
-      border: 1px solid rgb(242 169 87 / 0.4);
-      border-radius: 999px;
-      background: rgb(13 29 35 / 0.7);
-      color: var(--skum);
-      font: 400 1rem/1.2 var(--f-bok);
+    .folg h2 { font-size: clamp(1.9rem, 1.3rem + 2vw, 2.8rem); margin-bottom: 18px; }
+    .folg p { margin: 0; max-width: 46ch; }
+    .folg__konto { display: grid; gap: 20px; justify-items: start; }
+    .folg__kanal { color: var(--dis); font-size: 0.92rem; }
+    .folg__handtak {
+      font-style: italic;
+      font-size: clamp(1.45rem, 0.9rem + 2.4vw, 2.6rem);
+      line-height: 1.2;
+      color: var(--glod);
+      text-decoration: none;
+      overflow-wrap: anywhere;
     }
-    .skjema input::placeholder { color: rgb(163 178 179 / 0.7); }
-    .skjema input:focus-visible { outline-offset: 2px; border-color: var(--rav); }
-    .skjema .knapp { min-height: 52px; flex: 0 0 auto; }
-    .skjema__merknad { margin: 4px 0 0; font-size: 0.88rem; color: var(--dis); }
-    .skjema__status { min-height: 1.6em; margin: 4px 0 0; font-size: 0.92rem; color: var(--glod); }
-    .skjema__status[data-type="feil"] { color: #f2a493; }
+    .folg__handtak:hover { color: var(--rav); text-decoration: underline; text-decoration-thickness: 1px; }
 
     /* ---------- Om ---------- */
     .om {
@@ -500,7 +490,7 @@
       .strand--c .strand__bilete { margin-right: 8%; }
       .strand h2 { max-width: 22ch; }
       .bru { margin-top: 24px; }
-      .boka .ramme, .brev .ramme, .om__par { grid-template-columns: minmax(0, 1fr); }
+      .boka .ramme, .folg .ramme, .om__par { grid-template-columns: minmax(0, 1fr); }
       .bok { padding-block: 8px 48px; }
       .bok__3d { transform: rotateY(22deg) rotateX(3deg); }
       .kollasj__trad { display: none; }
@@ -534,7 +524,7 @@
           <li><a href="#boka">Boka</a></li>
           <li><a href="les.html">Les</a></li>
           <li><a href="#om">Om</a></li>
-          <li><a class="meny__knapp" href="#nyheitsbrev">Nyheitsbrev</a></li>
+          <li><a class="meny__knapp" href="https://www.instagram.com/bokregissor.oyvind/" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
       </nav>
     </div>
@@ -560,7 +550,7 @@
       <div class="ingress__handling">
         <p class="lansering">Kjem til sals i 2027</p>
         <a class="knapp" href="les.html">Les opningskapitlet</a>
-        <a class="knapp knapp--open" href="#nyheitsbrev">Følg utviklinga</a>
+        <a class="knapp knapp--open" href="#folg">Følg utviklinga</a>
       </div>
     </section>
 
@@ -651,21 +641,17 @@
       </div>
     </section>
 
-    <section class="brev" id="nyheitsbrev" aria-labelledby="t-brev">
+    <section class="folg" id="folg" aria-labelledby="t-folg">
       <div class="ramme">
         <div>
-          <h2 id="t-brev">Følg utviklinga</h2>
-          <p>Kaels plan blir til akkurat no. Meld deg på nyheitsbrevet, så får du innblikk i korleis menneske og AI kan samarbeide om å skape ein roman, små utdrag frå boka og refleksjonar rundt temaa i den. Og sjølvsagt alt om lansering, når den tid kjem.</p>
+          <h2 id="t-folg">Følg utviklinga</h2>
+          <p>Kaels plan blir til akkurat no. På Instagram deler eg videoar frå prosjektet, med innblikk i korleis menneske og AI kan samarbeide om å skape ein roman, små utdrag frå boka og refleksjonar rundt temaa i den. Og sjølvsagt alt om lansering, når den tid kjem.</p>
         </div>
-        <form class="skjema" id="brevskjema" novalidate>
-          <label for="epost">E-postadressa di</label>
-          <div class="skjema__rad">
-            <input id="epost" name="email" type="email" autocomplete="email" placeholder="namn@epost.no" required>
-            <button class="knapp" type="submit">Meld meg på</button>
-          </div>
-          <p class="skjema__merknad">Du kan melde deg av når som helst.</p>
-          <p class="skjema__status" id="brevstatus" role="status" aria-live="polite"></p>
-        </form>
+        <div class="folg__konto">
+          <p class="folg__kanal">Instagram</p>
+          <a class="folg__handtak" href="https://www.instagram.com/bokregissor.oyvind/" target="_blank" rel="noopener">@bokregissor.oyvind</a>
+          <a class="knapp" href="https://www.instagram.com/bokregissor.oyvind/" target="_blank" rel="noopener">Følg på Instagram</a>
+        </div>
       </div>
     </section>
 
@@ -684,7 +670,7 @@
 
         <article aria-labelledby="t-ai">
           <h2 id="t-ai">Bokregissør og AI-samarbeid</h2>
-          <p>Kaels plan blir altså skriven av ChatGPT frå OpenAI, i all hovudsak. Eg har visjonen, styrer retninga og tek dei endelege avgjerdene om kva som skal stå. ChatGPT gjer òg mange val undervegs, ikkje minst i skissene til scenene. Det er eit salig samarbeid.</p>
+          <p>Kaels plan vart altså skriven av ChatGPT frå OpenAI, i all hovudsak. Eg hadde visjonen, styrte retninga og tok dei endelege avgjerdene om kva som skulle stå. ChatGPT gjorde òg mange val undervegs, ikkje minst i skissene til scenene. Det var eit salig samarbeid.</p>
           <p>Rolla mi liknar mest på ein filmregissør. Dei har det kunstnarlege ansvaret for sluttproduktet, men står ofte ikkje bak manus sjølve eller held i kameraet undervegs.</p>
           <p>Eg har enorm respekt for dei som utøver klassisk forfattararbeid, så dei skal få ha tittelen sin i fred. Difor kallar eg meg bokregissør, ikkje forfattar. Eg står bak ei bok, eg skriv den ikkje.</p>
           <p>Claude frå Anthropic har også vore med som ytre lesar og samtalepartnar, og har hjelpt meg med denne nettsida. Bileta er laga med ChatGPT. Eg er open om alt dette fordi kunstig intelligens er eit sentralt tema i boka – og fordi eg set ærlegheit og transparens høgt.</p>
@@ -697,45 +683,11 @@
     <div class="ramme">
       <p>© 2026 Øyvind Løkling</p>
       <p>Bilete laga med ChatGPT. Nettsida er laga saman med Claude.</p>
+      <p><a href="https://www.instagram.com/bokregissor.oyvind/" target="_blank" rel="noopener">Instagram: @bokregissor.oyvind</a></p>
     </div>
   </footer>
 
   <script>
-    /* ---------- Nyheitsbrev ----------
-       Lim inn adressa frå nyheitsbrevtenesta (t.d. Kit eller MailerLite)
-       i NYHEITSBREV_ADRESSE, og namnet på e-postfeltet deira i FELTNAMN.
-       Så lenge adressa er tom, blir ingen påmelding sendt. */
-    const NYHEITSBREV_ADRESSE = "";
-    const FELTNAMN = "email";
-
-    (function () {
-      const skjema = document.getElementById("brevskjema");
-      const felt = document.getElementById("epost");
-      const status = document.getElementById("brevstatus");
-      if (!skjema) return;
-
-      skjema.addEventListener("submit", function (e) {
-        e.preventDefault();
-        const verdi = felt.value.trim();
-        const gyldig = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(verdi);
-        if (!gyldig) {
-          status.dataset.type = "feil";
-          status.textContent = "Skriv inn ei gyldig e-postadresse, til dømes namn@epost.no.";
-          felt.focus();
-          return;
-        }
-        if (!NYHEITSBREV_ADRESSE) {
-          status.dataset.type = "info";
-          status.textContent = "Påmeldinga er ikkje opna enno. Kom gjerne attende om litt.";
-          return;
-        }
-        felt.name = FELTNAMN;
-        skjema.action = NYHEITSBREV_ADRESSE;
-        skjema.method = "post";
-        skjema.submit();
-      });
-    })();
-
     /* ---------- Tråden gjennom kollasjen ---------- */
     (function () {
       const svg = document.getElementById("kollasjtrad");
