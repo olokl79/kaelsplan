@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="nn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Takk for bestillinga</title>
+  <meta name="description" content="Takk for at du har bestilt Kaels plan.">
+  <meta name="theme-color" content="#0d1d23">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+  <style>
+    /* Tekstsider (salsvilkår, takk): same verd som resten av sida,
+       éi smal tekstspalte og ingen pynt utover topplinja. */
+    :root {
+      --hav: #0d1d23;
+      --djup: #15292f;
+      --skum: #f1e3ca;
+      --dis: #a3b2b3;
+      --rav: #f2a957;
+      --glod: #ffd9a0;
+      --f-bok: "Libre Baskerville", "Baskerville", "Baskerville Old Face", Georgia, serif;
+      --side: min(1200px, 100% - 2 * clamp(16px, 4vw, 48px));
+      --spalte: min(38em, 100% - 2 * clamp(20px, 5vw, 48px));
+      color-scheme: dark;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--hav); }
+    body {
+      margin: 0;
+      background: var(--hav);
+      color: var(--skum);
+      font-family: var(--f-bok);
+      font-size: clamp(0.98rem, 0.94rem + 0.2vw, 1.06rem);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--glod); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    a:hover { color: var(--rav); }
+    :focus-visible { outline: 2px solid var(--rav); outline-offset: 3px; border-radius: 2px; }
+    .ramme { width: var(--side); margin-inline: auto; }
+    h1, h2 { font-family: var(--f-bok); font-weight: 400; line-height: 1.2; text-wrap: balance; margin: 0; }
+
+    .topp {
+      position: sticky; top: 0; z-index: 50;
+      background: rgb(13 29 35 / 0.86);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgb(242 169 87 / 0.16);
+    }
+    .topp .ramme { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+    .merke { font-size: 1.2rem; color: var(--skum); text-decoration: none; }
+    .merke:hover { color: var(--glod); }
+    .meny { display: flex; align-items: center; gap: clamp(14px, 3vw, 32px); margin: 0; padding: 0; list-style: none; font-size: 0.95rem; }
+    .meny a { color: var(--skum); text-decoration: none; }
+    .meny a:hover { color: var(--glod); }
+    .meny .meny__knapp { padding: 7px 16px; border: 1px solid rgb(242 169 87 / 0.6); border-radius: 999px; color: var(--glod); }
+    .meny .meny__knapp:hover { background: rgb(242 169 87 / 0.12); }
+
+    .tekst { width: var(--spalte); margin: clamp(48px, 8vw, 96px) auto clamp(72px, 10vw, 128px); }
+    .tekst h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.2rem); margin-bottom: 16px; }
+    .tekst h2 { font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem); margin: 2.2em 0 0.6em; color: var(--glod); }
+    .tekst p { margin: 0 0 1em; }
+    .ingress { font-style: italic; font-size: 1.08em; }
+    .seljar { display: grid; grid-template-columns: max-content 1fr; gap: 4px 24px; margin: 0; }
+    .seljar dt { color: var(--dis); }
+    .seljar dd { margin: 0; }
+    .manglar { padding: 0 6px; border-radius: 3px; background: rgb(242 169 87 / 0.25); }
+    .angreskjema {
+      margin-top: 1em;
+      padding: 20px 24px;
+      border: 1px dashed rgb(242 169 87 / 0.5);
+      border-radius: 4px;
+      background: var(--djup);
+    }
+    .angreskjema p { margin: 0 0 0.8em; }
+    .angreskjema p:last-child { margin-bottom: 0; }
+    .lenker { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 32px; }
+    .knapp {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 10px 24px; border-radius: 999px;
+      background: var(--rav); color: var(--hav);
+      font: 700 0.95rem/1.2 var(--f-bok); text-decoration: none;
+      box-shadow: 0 0 28px rgb(242 169 87 / 0.3);
+    }
+    .knapp:hover { background: var(--glod); color: var(--hav); }
+
+    .botn { border-top: 1px solid rgb(242 169 87 / 0.14); padding-block: 36px 44px; font-size: 0.88rem; color: var(--dis); }
+    .botn .ramme { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
+    .botn p { margin: 0; }
+
+    @media (max-width: 420px) {
+      .meny { gap: 12px; font-size: 0.88rem; }
+      .meny .meny__knapp { padding: 6px 12px; }
+      .merke { font-size: 1.05rem; }
+      .seljar { grid-template-columns: 1fr; }
+      .seljar dd { margin-bottom: 8px; }
+    }
+    @media (max-width: 380px) {
+      .meny { gap: 10px; font-size: 0.84rem; }
+      .meny .meny__knapp { padding: 5px 10px; }
+      .merke { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topp">
+    <div class="ramme">
+      <a class="merke" href="index.html">Kaels plan</a>
+      <nav aria-label="Hovudmeny">
+        <ul class="meny">
+          <li><a href="les.html">Les</a></li>
+          <li><a href="index.html#om">Om</a></li>
+          <li><a href="https://www.instagram.com/bokregissor.oyvind/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a class="meny__knapp" href="index.html#kjop">Kjøp</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="tekst">
+    <h1>Takk for bestillinga!</h1>
+    <p class="ingress">Du får kvittering på e-post frå Stripe om kort tid.</p>
+    <p>Bøkene blir klare for sending i løpet av vinteren. Du får boka di signert og tilsendt med ein gong opplaget kjem frå trykkeriet. Lurer du på noko undervegs, skriv til <a href="mailto:post@kaelsplan.no">post@kaelsplan.no</a>.</p>
+    <p>Medan du ventar, kan du lese opningskapitlet eller følgje arbeidet med boka på Instagram.</p>
+    <div class="lenker">
+      <a class="knapp" href="les.html">Les opningskapitlet</a>
+      <a href="https://www.instagram.com/bokregissor.oyvind/" target="_blank" rel="noopener">Følg på Instagram</a>
+    </div>
+
+  </main>
+
+  <footer class="botn">
+    <div class="ramme">
+      <p>© 2026 Øyvind Løkling</p>
+      <p><a href="mailto:post@kaelsplan.no">post@kaelsplan.no</a></p>
+      <p>Løkling Utvikling, org.nr. 986166076</p>
+      <p><a href="salsvilkar.html">Salsvilkår</a></p>
+      <p><a href="https://www.instagram.com/bokregissor.oyvind/" target="_blank" rel="noopener">Instagram: @bokregissor.oyvind</a></p>
+    </div>
+  </footer>
+</body>
+</html>

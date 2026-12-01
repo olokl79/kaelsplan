@@ -386,7 +386,32 @@
       color: var(--glod);
     }
     .boka__fakta { color: var(--dis); font-size: 0.92rem; }
-    .boka__tekst .boka__les { margin-top: 28px; }
+    .kjop {
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid rgb(242 169 87 / 0.3);
+    }
+    .boka__tekst .kjop p { margin: 0 0 0.9em; }
+    .boka__tekst .kjop__pris {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 14px;
+      margin-bottom: 0.6em;
+      font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.2rem);
+      line-height: 1.2;
+      color: var(--glod);
+    }
+    .kjop__pris span { font-size: 0.92rem; color: var(--dis); }
+    .kjop__levering { color: var(--glod); }
+    .manglar { padding: 0 6px; border-radius: 3px; background: rgb(242 169 87 / 0.25); }
+    .kjop__knappar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      margin: 8px 0 18px;
+    }
+    .boka__tekst .kjop__vilkar { margin: 0; font-size: 0.88rem; color: var(--dis); }
     .boka__tekst p:last-child { margin-bottom: 0; }
 
     /* ---------- Følg på Instagram ---------- */
@@ -497,10 +522,10 @@
       <a class="merke" href="#top">Kaels plan</a>
       <nav aria-label="Hovudmeny">
         <ul class="meny">
-          <li><a href="#boka">Boka</a></li>
           <li><a href="les.html">Les</a></li>
           <li><a href="#om">Om</a></li>
-          <li><a class="meny__knapp" href="https://www.instagram.com/bokregissor.oyvind/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.instagram.com/bokregissor.oyvind/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a class="meny__knapp" href="#kjop">Kjøp</a></li>
         </ul>
       </nav>
     </div>
@@ -526,7 +551,7 @@
       <div class="ingress__handling">
         <p class="lansering">Kjem til sals i 2027</p>
         <a class="knapp" href="les.html">Les opningskapitlet</a>
-        <a class="knapp knapp--open" href="#folg">Følg utviklinga</a>
+        <a class="knapp knapp--open" href="#kjop">Førehandsbestill</a>
       </div>
     </section>
 
@@ -545,7 +570,16 @@
           <p>Frå ein stad utanfor denne røynda planlegg Kael eit nytt liv på jorda. Bak seg har han eit liv som fiskarbonde innanfor Stadhavet på 1800-talet, og ei skuld han framleis ber på. No vel Kael og sjelsvenane hans ei tid med store omveltingar. Men kva skjer med planen når dei står midt i livet og må velje sjølve?</p>
           <p class="boka__kjerne">Kaels plan er ein roman om arbeid og tilhøyrsle, om det vi tek med oss frå tidlegare liv, og om fridomen til å velje annleis.</p>
           <p class="boka__fakta">Innbunden. Boka kjem først på norsk, som papirbok og e-bok, i 2027.</p>
-          <p class="boka__les"><a class="knapp" href="les.html">Les opningskapitlet</a></p>
+          <div class="kjop" id="kjop">
+            <p class="kjop__pris">469 kr <span>inkludert frakt i Noreg</span></p>
+            <p>Førehandsbestill eit innbunde eksemplar, signert av bokregissøren. Vil du ha ei personleg helsing, skriv du namnet på den boka skal til når du bestiller.</p>
+            <p class="kjop__levering">Bøkene blir klare for sending i løpet av vinteren. Du får boka di tilsendt med ein gong opplaget kjem frå trykkeriet.</p>
+            <div class="kjop__knappar">
+              <a class="knapp" href="https://buy.stripe.com/4gM14f1SaaEo4JL6NU67S00?locale=nb">Førehandsbestill</a>
+              <a class="knapp knapp--open" href="les.html">Les opningskapitlet</a>
+            </div>
+            <p class="kjop__vilkar">Du betaler med kort hos Stripe når du bestiller. Les <a href="salsvilkar.html">salsvilkåra</a> før du bestiller. Angreretten gjeld ikkje bøker med personleg helsing.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -639,6 +673,8 @@
     <div class="ramme">
       <p>© 2026 Øyvind Løkling</p>
       <p><a href="mailto:post@kaelsplan.no">post@kaelsplan.no</a></p>
+      <p>Løkling Utvikling, org.nr. 986166076</p>
+      <p><a href="salsvilkar.html">Salsvilkår</a></p>
       <p>Bilete laga med ChatGPT. Nettsida er laga saman med Claude.</p>
       <p><a href="https://www.instagram.com/bokregissor.oyvind/" target="_blank" rel="noopener">Instagram: @bokregissor.oyvind</a></p>
     </div>
