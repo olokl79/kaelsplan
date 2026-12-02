@@ -161,6 +161,32 @@
       color: var(--rav);
     }
 
+    /* Illustrasjonar frå ein mogleg teikneserie: breiare enn tekstspalta,
+       sentrerte, med same tynne gullkant som bileta på framsida. */
+    .illustrasjon {
+      width: min(52rem, 100vw - 2 * clamp(16px, 4vw, 40px));
+      margin: 2.6em 0 2.4em 50%;
+      transform: translateX(-50%);
+    }
+    .illustrasjon img {
+      width: 100%;
+      border-radius: 3px;
+      box-shadow:
+        0 0 0 1px rgb(242 169 87 / 0.22),
+        0 30px 70px -24px rgb(0 0 0 / 0.75);
+    }
+    .illustrasjon figcaption {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--dis);
+      text-align: center;
+      text-indent: 0;
+      hyphens: manual;
+    }
+    .kapittel .illustrasjon + p { text-indent: 0; }
+
     .slutt {
       width: 48px;
       height: 1px;
@@ -246,6 +272,14 @@
     <article class="kapittel" id="kapittel" aria-label="Opningskapitlet i Kaels plan">
       <p>Grendehuset låg nede ved fjorden. Det var ein av dei få kveldane i året då folk frå gardane rundt samla seg utan at det handla om arbeid. Vindauga stod opne, og lyden av fele og støvlar mot golvplankane bar ut over sjøen. På neset brann jonsokelden.</p>
       <p>Eirik hadde trekt seg ut og stod med ryggen mot veggen. Han hadde dansa nokre rundar, skrøna med dei andre gutane og vore varm nok til å opne skjorta i halsen, men no byrja sveitten å kjølne.</p>
+      <figure class="illustrasjon">
+        <img src="bilete/eirik-vindauget.jpg"
+             srcset="bilete/eirik-vindauget-900.jpg 900w, bilete/eirik-vindauget.jpg 1536w"
+             sizes="(min-width: 900px) 52rem, 100vw"
+             width="1536" height="1024" loading="lazy"
+             alt="Teikning av Eirik som står med ryggen mot veggen utanfor grendehuset og lukkar auga. Gjennom det opne vindauget dansar folk, og ute på neset brenn jonsokelden.">
+        <figcaption>Eirik utanfor grendehuset. Skisse til ein mogleg teikneserieversjon av Kaels plan.</figcaption>
+      </figure>
       <p>Gjennom vindauget høyrde han karane ved bordet nær døra. Dei hadde kome inn på havet, slik dei gjerne gjorde når dei hadde sete ei stund med ølet framfor seg. Han kjende mange av historiene. Somme vart betre for kvar gong dei vart fortalde; bølgjene voks, og det var stadig mindre om å gjere før båten hadde gått rundt. Då lo dei, av kvarandre og av seg sjølve, og Eirik kunne le med.</p>
       <p>Anders sat med ansiktet raudt av varme og kornøl. Han lo framleis av noko sidemannen hadde sagt då han fekk auge på Eirik gjennom vindauget.</p>
       <p>– Du er vel guten til Sigmund, du?</p>
@@ -259,6 +293,14 @@
       <p>– Gi deg, Anders.</p>
       <p>Den gamle såg irritert bort på han før han vende seg mot Eirik igjen.</p>
       <p>– Sanninga er vel at han berre gav opp til slutt.</p>
+      <figure class="illustrasjon">
+        <img src="bilete/anders-bordet.jpg"
+             srcset="bilete/anders-bordet-900.jpg 900w, bilete/anders-bordet.jpg 1536w"
+             sizes="(min-width: 900px) 52rem, 100vw"
+             width="1536" height="1024" loading="lazy"
+             alt="Teikning frå grendehuset: Anders sit ved bordet og fører ordet med handa ute, medan dei andre karane lyttar og Eirik står ved enden av bordet og ser på han.">
+        <figcaption>Anders ved bordet nær døra.</figcaption>
+      </figure>
       <p>Eirik venta på at nokon skulle seie imot. Han såg frå den eine til den andre, men mannen som hadde prøvd å stanse Anders, sat med munnen lukka. Lenger inne i rommet trampa dei takten til fela.</p>
       <p>– Kva sa du?</p>
       <p>Anders lente seg tilbake. Blikket hans flakka mot dei andre ved bordet, og då han svarte, var stemma lågare.</p>
